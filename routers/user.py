@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from typing import List
 from sqlalchemy.orm import Session
 from database import SessionLocal
-import models, schemas
+import models, schema
 
 router = APIRouter(
     prefix="/user",
@@ -15,11 +15,11 @@ def get_db():
     finally:
         db.close()  
 
-@router.get("/movies/", response_model=List[schemas.Movie])
+@router.get("/movies/", response_model=List[schema.Movie])
 def all_movies(db: Session = Depends(get_db)):
     return db.query(models.Movie).all()
 
-@router.get("/movies/{movie_id}", response_model=schemas.Movie)
+@router.get("/movies/{movie_id}", response_model=schema.Movie)
 def get_movie(movie_id: int, db: Session = Depends(get_db)):
 
     movie = db.query(models.Movie).filter(models.Movie.id == movie_id).first()
@@ -28,11 +28,11 @@ def get_movie(movie_id: int, db: Session = Depends(get_db)):
 
     return movie
 
-@router.get("/shows/", response_model=List[schemas.Show])
+@router.get("/shows/", response_model=List[schema.Show])
 def all_shows(db: Session = Depends(get_db)):
     return db.query(models.Show).all()
 
-@router.get("/shows/{show_id}", response_model=schemas.Show)
+@router.get("/shows/{show_id}", response_model=schema.Show)
 def get_show(show_id: int, db: Session = Depends(get_db)):
 
     show = db.query(models.Show).filter(models.Show.id == show_id).first()
@@ -41,7 +41,7 @@ def get_show(show_id: int, db: Session = Depends(get_db)):
 
     return show
 
-@router.get("/shows/{show_id}/seats/", response_model=List[schemas.Seat])
+@router.get("/shows/{show_id}/seats/", response_model=List[schema.Seat])
 def show_available_seats(show_id: int, db: Session = Depends(get_db)):
     show = db.query(models.Show).filter(models.Show.id == show_id).first()
     if not show:
@@ -57,8 +57,8 @@ def show_available_seats(show_id: int, db: Session = Depends(get_db)):
 
     return available_seats
 
-@router.post("/bookings/", response_model=schemas.Booking)
-def create_booking(booking: schemas.BookingCreate, db: Session = Depends(get_db)):
+@router.post("/bookings/", response_model=schema.Booking)
+def create_booking(booking: schema.BookingCreate, db: Session = Depends(get_db)):
     show = db.query(models.Show).filter(models.Show.id == booking.show_id).first()
     if not show:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Show not found")
@@ -80,7 +80,7 @@ def create_booking(booking: schemas.BookingCreate, db: Session = Depends(get_db)
     db.refresh(db_booking)
     return db_booking
 
-@router.get("/bookings/{booking_id}", response_model=schemas.Booking)
+@router.get("/bookings/{booking_id}", response_model=schema.Booking)
 def get_booking(booking_id: int, db: Session = Depends(get_db)):
 
     booking = db.query(models.Booking).filter(models.Booking.id == booking_id).first()

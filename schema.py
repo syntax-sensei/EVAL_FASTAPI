@@ -13,10 +13,24 @@ class MovieCreate(MoviePar):
 
 class Movie(MoviePar):
     id: int
-    shows: List[Show] = []
+    shows: List["Show"] = []
 
     class Config:
         orm_mode = True
+
+class ScreenPar(BaseModel):
+    name: str
+
+class Screen(ScreenPar):
+    id:int
+    theater_id:int
+    seats: List["Seat"] = []
+
+    class Config:
+        orm_mode = True
+
+class ScreenCreate(ScreenPar):
+    pass
 
 class ShowPar(BaseModel):
     movie_id: int
@@ -34,20 +48,6 @@ class Show(BaseModel):
 
     class Config:
         orm_mode = True
-
-class ScreenPar(BaseModel):
-    name: str
-
-class Screen(Screen):
-    id:int
-    theater_id:int
-    seats: List[Seat] = []
-
-    class Config:
-        orm_mode = True
-
-class ScreenCreate(ScreenPar):
-    pass
 
 class Seat(BaseModel):
     id:int
