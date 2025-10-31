@@ -15,16 +15,25 @@ class Movie(MoviePar):
     id: int
     shows: List[Show] = []
 
+    class Config:
+        orm_mode = True
+
 class ShowPar(BaseModel):
     movie_id: int
     screen_id: int
     price: float
     timing: datetime
 
+class ShowCreate(ShowPar):
+    pass
+
 class Show(BaseModel):
     id: int
     movie: Movie
     screen: Screen
+
+    class Config:
+        orm_mode = True
 
 class ScreenPar(BaseModel):
     name: str
@@ -34,6 +43,9 @@ class Screen(Screen):
     theater_id:int
     seats: List[Seat] = []
 
+    class Config:
+        orm_mode = True
+
 class ScreenCreate(ScreenPar):
     pass
 
@@ -42,15 +54,37 @@ class Seat(BaseModel):
     seat_number:str
     screen_id:int
 
-class Theater(BaseModel):
+class TheaterPar(BaseModel):
+    name: str
+
+class TheaterCreate(TheaterPar):
+    pass
+
+class Theater(TheaterPar):
     id:int
     screens: List[Screen] = []
 
-class Booking(BaseModel):
-    id:int
+    class Config:
+        orm_mode = True
+
+class BookingCreate(BaseModel):
     user_name: str
     user_email: str
-    booking_date: datetime
-    total_price: float
+    show_id: int
+    seat_ids: List[int]
+
+class Booking(BaseModel):
+    id: int
+    user_name: str
+    user_email: str
+    show_id: int
+    seat_ids: List[int]
+    timing: datetime
+    price: float
+
+    class Config:
+        orm_mode = True
+
+
 
 
