@@ -32,6 +32,7 @@ class Seat(Base):
     
     # Relationships can be defined here if needed
     screen = relationship("Screen", back_populates="seats")
+    bookings = relationship("Booking", secondary="booking_seats", back_populates="seats")
     
 
 class Movie(Base):
@@ -68,8 +69,11 @@ class Booking(Base):
     user_email = Column(String, index=True)
     booking_date = Column(DateTime, index=True)
     total_price = Column(Float)
+    show_id = Column(Integer, ForeignKey("shows.id"))
 
     # Relationships can be defined here if needed
+    show = relationship("Show", back_populates="bookings")
+    seats = relationship("Seat", secondary="booking_seats", back_populates="bookings")
 
 
 
